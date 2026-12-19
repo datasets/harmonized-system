@@ -101,7 +101,7 @@
         "height": 480,
         "transform": [
           {
-            "filter": "datum.level == '6' || datum.level == 6"
+            "filter": "datum.section != 'TOTAL' && (datum.level == '6' || datum.level == 6)"
           },
           {
             "calculate": "({\"I\": \"Live animals and animal products\", \"II\": \"Vegetable products\", \"III\": \"Fats and oils\", \"IV\": \"Prepared food, drink and tobacco\", \"V\": \"Mineral products\", \"VI\": \"Chemicals\", \"VII\": \"Plastics and rubber\", \"VIII\": \"Hides, leather and furs\", \"IX\": \"Wood and cork\", \"X\": \"Pulp and paper\", \"XI\": \"Textiles\", \"XII\": \"Footwear and headgear\", \"XIII\": \"Stone, ceramics and glass\", \"XIV\": \"Pearls, gems and precious metals\", \"XV\": \"Base metals\", \"XVI\": \"Machinery and electrical equipment\", \"XVII\": \"Vehicles, aircraft and ships\", \"XVIII\": \"Optical, medical and precision instruments\", \"XIX\": \"Arms and ammunition\", \"XX\": \"Miscellaneous manufactures\", \"XXI\": \"Works of art and antiques\"})[datum.section] + ' (' + datum.section + ')'",
