@@ -1,10 +1,15 @@
 {
   "name": "harmonized-system",
-  "title": "Harmonized System",
-  "description": "International classification standard for trade products developed by the World Customs Organization",
+  "title": "Harmonized System (HS) Commodity Codes",
+  "description": "The Harmonized System has 5,613 six-digit product codes in 1,229 headings, 97 chapters and 21 sections; chemicals (923 codes), machinery and electrical equipment (834) and textiles (797) take almost half of them, arms and ammunition only 18. Every HS 2022 code with its description, parent code and level, as used by the World Customs Organization and in UN Comtrade trade data.",
   "homepage": "http://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools.aspx",
   "version": "2022.0",
-  "keywords": ["HS Code", "commodity", "trade", "customs"],
+  "keywords": [
+    "HS Code",
+    "commodity",
+    "trade",
+    "customs"
+  ],
   "licenses": [
     {
       "name": "ODC-PDDL-1.0",
@@ -81,5 +86,71 @@
   ],
   "has_solutions": [
     "logistics"
+  ],
+  "views": [
+    {
+      "name": "codes-by-section",
+      "title": "Chemicals, machinery and textiles hold almost half of the HS's 5,613 six-digit codes",
+      "description": "Six-digit HS 2022 codes in each of the 21 sections (section numeral in brackets).",
+      "resources": [
+        "harmonized-system"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 480,
+        "transform": [
+          {
+            "filter": "datum.level == '6' || datum.level == 6"
+          },
+          {
+            "calculate": "({\"I\": \"Live animals and animal products\", \"II\": \"Vegetable products\", \"III\": \"Fats and oils\", \"IV\": \"Prepared food, drink and tobacco\", \"V\": \"Mineral products\", \"VI\": \"Chemicals\", \"VII\": \"Plastics and rubber\", \"VIII\": \"Hides, leather and furs\", \"IX\": \"Wood and cork\", \"X\": \"Pulp and paper\", \"XI\": \"Textiles\", \"XII\": \"Footwear and headgear\", \"XIII\": \"Stone, ceramics and glass\", \"XIV\": \"Pearls, gems and precious metals\", \"XV\": \"Base metals\", \"XVI\": \"Machinery and electrical equipment\", \"XVII\": \"Vehicles, aircraft and ships\", \"XVIII\": \"Optical, medical and precision instruments\", \"XIX\": \"Arms and ammunition\", \"XX\": \"Miscellaneous manufactures\", \"XXI\": \"Works of art and antiques\"})[datum.section] + ' (' + datum.section + ')'",
+            "as": "Section"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "count",
+                "as": "n"
+              }
+            ],
+            "groupby": [
+              "Section"
+            ]
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "y": {
+            "field": "Section",
+            "type": "nominal",
+            "sort": "-x",
+            "axis": {
+              "title": null,
+              "labelLimit": 320
+            }
+          },
+          "x": {
+            "field": "n",
+            "type": "quantitative",
+            "axis": {
+              "title": "Six-digit codes"
+            }
+          },
+          "tooltip": [
+            {
+              "field": "Section"
+            },
+            {
+              "field": "n",
+              "title": "Codes"
+            }
+          ]
+        }
+      }
+    }
   ]
 }
