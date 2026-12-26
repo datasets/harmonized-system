@@ -48,7 +48,7 @@
       }
     },
     {
-      "name": "harmonized-system",
+      "name": "codes",
       "title": "Harmonized System",
       "path": "data/harmonized-system.csv",
       "format": "CSV",
@@ -93,7 +93,7 @@
       "title": "Chemicals, machinery and textiles hold almost half of the HS's 5,612 six-digit codes",
       "description": "Six-digit HS 2022 codes in each of the 21 sections (section numeral in brackets).",
       "resources": [
-        "harmonized-system"
+        "codes"
       ],
       "specType": "vega-lite",
       "spec": {
