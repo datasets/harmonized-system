@@ -1,7 +1,7 @@
 {
   "name": "harmonized-system",
   "title": "Harmonized System (HS) Commodity Codes",
-  "description": "The Harmonized System has 5,613 six-digit product codes in 1,229 headings, 97 chapters and 21 sections; chemicals (923 codes), machinery and electrical equipment (834) and textiles (797) take almost half of them, arms and ammunition only 18. Every HS 2022 code with its description, parent code and level, as used by the World Customs Organization and in UN Comtrade trade data.",
+  "description": "The Harmonized System has 5,612 six-digit product codes in 1,228 headings, 96 chapters and 21 sections; chemicals (923 codes), machinery and electrical equipment (834) and textiles (797) take almost half of them, arms and ammunition only 18. Every HS 2022 code with its description, parent code and level, as used by the World Customs Organization and in UN Comtrade trade data.",
   "homepage": "http://www.wcoomd.org/en/topics/nomenclature/instrument-and-tools.aspx",
   "version": "2022.0",
   "keywords": [
@@ -19,9 +19,9 @@
   ],
   "sources": [
     {
-      "name": "UN Comtrade data extraction API",
-      "path": "https://comtrade.un.org/data/doc/api/",
-      "title": "UN Comtrade"
+      "name": "UN Comtrade",
+      "path": "https://comtradeapi.un.org/files/v1/app/reference/H6.json",
+      "title": "UN Comtrade list of HS 2022 codes"
     }
   ],
   "resources": [
@@ -90,7 +90,7 @@
   "views": [
     {
       "name": "codes-by-section",
-      "title": "Chemicals, machinery and textiles hold almost half of the HS's 5,613 six-digit codes",
+      "title": "Chemicals, machinery and textiles hold almost half of the HS's 5,612 six-digit codes",
       "description": "Six-digit HS 2022 codes in each of the 21 sections (section numeral in brackets).",
       "resources": [
         "harmonized-system"
