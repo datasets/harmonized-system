@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/harmonized-system"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-The Harmonized System has 5,612 six-digit product codes in 1,228 headings, 96 chapters and 21 sections; chemicals (923 codes), machinery and electrical equipment (834) and textiles (797) take almost half of them, arms and ammunition only 18. Every HS 2022 code with its parent code, level and UN Comtrade's own short description, not the World Customs Organization's legal wording.
+The Harmonized System has 5,612 six-digit product codes in 1,228 headings, 96 chapters and 21 sections; chemicals (923 codes), machinery and electrical equipment (834) and textiles (797) take almost half of them, arms and ammunition only 18. Every HS 2022 code with its parent, level and description, in UN Comtrade's plain wording.
 
 ## Data
 
