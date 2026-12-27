@@ -90,21 +90,21 @@
   "views": [
     {
       "name": "codes-by-section",
-      "title": "Chemicals, machinery and textiles hold almost half of the HS's 5,612 six-digit codes",
-      "description": "Six-digit HS 2022 codes in each of the 21 sections (section numeral in brackets).",
+      "title": "Chemicals get 923 product codes in world trade. Arms and ammunition get 18",
+      "description": "Six-digit codes in each of the 21 sections of the Harmonized System, HS 2022, the list customs offices use to classify goods. Chemicals, machinery and textiles hold almost half of all 5,612.",
       "resources": [
         "codes"
       ],
       "specType": "vega-lite",
       "spec": {
         "width": "container",
-        "height": 480,
+        "height": 500,
         "transform": [
           {
             "filter": "datum.section != 'TOTAL' && (datum.level == '6' || datum.level == 6)"
           },
           {
-            "calculate": "({\"I\": \"Live animals and animal products\", \"II\": \"Vegetable products\", \"III\": \"Fats and oils\", \"IV\": \"Prepared food, drink and tobacco\", \"V\": \"Mineral products\", \"VI\": \"Chemicals\", \"VII\": \"Plastics and rubber\", \"VIII\": \"Hides, leather and furs\", \"IX\": \"Wood and cork\", \"X\": \"Pulp and paper\", \"XI\": \"Textiles\", \"XII\": \"Footwear and headgear\", \"XIII\": \"Stone, ceramics and glass\", \"XIV\": \"Pearls, gems and precious metals\", \"XV\": \"Base metals\", \"XVI\": \"Machinery and electrical equipment\", \"XVII\": \"Vehicles, aircraft and ships\", \"XVIII\": \"Optical, medical and precision instruments\", \"XIX\": \"Arms and ammunition\", \"XX\": \"Miscellaneous manufactures\", \"XXI\": \"Works of art and antiques\"})[datum.section] + ' (' + datum.section + ')'",
+            "calculate": "({\"I\": \"Animals, meat, fish\", \"II\": \"Fruit, grain, plants\", \"III\": \"Fats and oils\", \"IV\": \"Food, drink, tobacco\", \"V\": \"Minerals and fuels\", \"VI\": \"Chemicals\", \"VII\": \"Plastics and rubber\", \"VIII\": \"Leather and furs\", \"IX\": \"Wood and cork\", \"X\": \"Paper and books\", \"XI\": \"Textiles and clothes\", \"XII\": \"Shoes and hats\", \"XIII\": \"Stone, glass, ceramics\", \"XIV\": \"Jewels, gold, silver\", \"XV\": \"Metals\", \"XVI\": \"Machines, electronics\", \"XVII\": \"Cars, planes, ships\", \"XVIII\": \"Medical, optical, clocks\", \"XIX\": \"Arms, ammunition\", \"XX\": \"Furniture, toys, other\", \"XXI\": \"Art and antiques\"})[datum.section]",
             "as": "Section"
           },
           {
@@ -119,37 +119,81 @@
             ]
           }
         ],
-        "mark": {
-          "type": "bar",
-          "color": "#111827"
-        },
         "encoding": {
           "y": {
             "field": "Section",
             "type": "nominal",
-            "sort": "-x",
+            "sort": {
+              "field": "n",
+              "op": "max",
+              "order": "descending"
+            },
             "axis": {
               "title": null,
-              "labelLimit": 320
+              "labelFontSize": 12,
+              "labelLimit": 400,
+              "ticks": false,
+              "domain": false
             }
           },
           "x": {
             "field": "n",
             "type": "quantitative",
-            "axis": {
-              "title": "Six-digit codes"
+            "axis": null,
+            "scale": {
+              "domain": [
+                0,
+                1150
+              ],
+              "nice": false
+            }
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": "datum.Section == 'Chemicals' || datum.Section == 'Arms, ammunition'",
+                  "value": "#f58518"
+                },
+                "value": "#111827"
+              },
+              "tooltip": [
+                {
+                  "field": "Section",
+                  "type": "nominal",
+                  "title": "Section"
+                },
+                {
+                  "field": "n",
+                  "type": "quantitative",
+                  "title": "Six-digit codes",
+                  "format": ",d"
+                }
+              ]
             }
           },
-          "tooltip": [
-            {
-              "field": "Section"
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "fontSize": 12,
+              "color": "#374151"
             },
-            {
-              "field": "n",
-              "title": "Codes"
+            "encoding": {
+              "text": {
+                "field": "n",
+                "type": "quantitative",
+                "format": ",d"
+              }
             }
-          ]
-        }
+          }
+        ]
       }
     }
   ]
